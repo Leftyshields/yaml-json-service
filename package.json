@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "node test/cert-tls.test.js",
+    "test": "node test/cert-tls.test.js && node test/plist-parse.test.js",
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
     "dev:start": "./dev-start.sh",
@@ -35,7 +35,7 @@
     "express-rate-limit": "^8.7.3",
     "js-yaml": "^4.1.0",
     "multer": "^2.5.0",
-    "plist": "^3.1.0",
+    "plist": "^5.0.1",
     "prom-client": "^15.1.0",
     "uuid": "^9.0.1",
     "ws": "^8.22.1",
