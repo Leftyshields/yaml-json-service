@@ -340,10 +340,9 @@ function fixPlistCertificateData(obj) {
     return obj.map(item => fixPlistCertificateData(item));
   }
   
-  // Handle Buffer objects (which might be certificate data)
-  if (Buffer.isBuffer(obj)) {
-    // Convert Buffer to base64 string
-    return obj.toString('base64');
+  // Handle binary plist/XML <data> values (Buffer in plist 3.x, Uint8Array in plist 5.x)
+  if (Buffer.isBuffer(obj) || obj instanceof Uint8Array) {
+    return Buffer.from(obj).toString('base64');
   }
   
   // Handle objects
@@ -353,9 +352,9 @@ function fixPlistCertificateData(obj) {
       const value = obj[key];
       
       // Special handling for known certificate fields
-      if (key === 'data' && (Buffer.isBuffer(value) || Array.isArray(value))) {
-        if (Buffer.isBuffer(value)) {
-          result[key] = value.toString('base64');
+      if (key === 'data' && (Buffer.isBuffer(value) || value instanceof Uint8Array || Array.isArray(value))) {
+        if (Buffer.isBuffer(value) || value instanceof Uint8Array) {
+          result[key] = Buffer.from(value).toString('base64');
         } else if (Array.isArray(value) && value.length > 0 && typeof value[0] === 'number') {
           // Convert numeric array back to base64
           result[key] = Buffer.from(value).toString('base64');
